@@ -25,3 +25,21 @@ if(MSVC)
 else()
     target_compile_options(mipstream_warnings INTERFACE -Wall -Wextra -Wpedantic)
 endif()
+
+add_library(mipstream_core STATIC
+    src/core/FileIo.cpp
+)
+target_include_directories(mipstream_core PUBLIC src)
+target_link_libraries(mipstream_core PRIVATE mipstream_warnings)
+
+if(MIPSTREAM_BUILD_TESTS)
+    add_executable(mipstream_tests
+        tests/FileIoTest.cpp
+    )
+    target_link_libraries(mipstream_tests PRIVATE
+        mipstream_core
+        mipstream_warnings
+        GTest::gtest_main
+    )
+    gtest_discover_tests(mipstream_tests DISCOVERY_MODE PRE_TEST)
+endif()

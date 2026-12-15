@@ -69,3 +69,4 @@ CheckOptions:
   # Misc
   misc-include-cleaner.IgnoreHeaders: 'Windows Kits[\\/]10[\\/]Include[\\/].*\.h;lz4\.h'
   misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
+  readability-function-cognitive-complexity.IgnoreMacros: true

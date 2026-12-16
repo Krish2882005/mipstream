@@ -36,6 +36,7 @@ target_link_libraries(mipstream_core PRIVATE mipstream_warnings)
 if(MIPSTREAM_BUILD_TESTS)
     add_executable(mipstream_tests
         tests/FileIoTest.cpp
+        tests/MspFormatTest.cpp
     )
     target_link_libraries(mipstream_tests PRIVATE
         mipstream_core

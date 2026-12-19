@@ -29,6 +29,7 @@ endif()
 
 add_library(mipstream_core STATIC
     src/core/Crc32.cpp
+    src/core/Downsample.cpp
     src/core/FileIo.cpp
 )
 target_include_directories(mipstream_core PUBLIC src)
@@ -37,6 +38,7 @@ target_link_libraries(mipstream_core PRIVATE mipstream_warnings)
 if(MIPSTREAM_BUILD_TESTS)
     add_executable(mipstream_tests
         tests/Crc32Test.cpp
+        tests/DownsampleTest.cpp
         tests/FileIoTest.cpp
         tests/MspFormatTest.cpp
     )
